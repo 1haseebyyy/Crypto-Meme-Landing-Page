@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CryptoMeme</title>
+	<style type="text/css">
+		/* Basic Resets & Font Configuration */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			text-decoration: none;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			scroll-behavior: smooth; /* Makes scrolling to sections smooth */
+		}
+
+		body {
+			background-color: #020601; 
+			color: white;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			overflow-x: hidden;
+		}
+
+		/* Navigation Bar styling */
+		.nav-bar {
+			background: rgb(5, 15, 0); 
+			padding: 20px 5%;
+			width: 100%;
+			position: fixed; /* Locks the header to the top of the screen while scrolling */
+			top: 0;
+			left: 0;
+			z-index: 100;
+		}
+
+		.navdiv {
+			display: flex; 
+			align-items: center; 
+			justify-content: space-between; 
+			max-width: 1400px;
+			margin: 0 auto;
+			width: 100%;
+		}
+
+		.logo a {
+			font-size: 28px; 
+			font-weight: 700; 
+			color: white;
+		}
+
+		ul {
+			display: flex;
+			align-items: center;
+		}
+
+		li {
+			list-style: none; 
+		}
+
+		li a {
+			color: rgb(81, 220, 0); 
+			font-size: 16px; 
+			font-weight: bold; 
+			margin-left: 30px;
+			transition: color 0.3s ease;
+		}
+
+		li a:hover {
+			color: #ffffff;
+		}
+
+		/* Hero Section with Fixed Background Layout */
+		.hero-section {
+			height: 100vh; /* Takes full window height */
+			position: relative;
+			width: 100%;
+			background-image: url(back.png);
+			background-size: cover;
+			
+			/* REVERTED FIXED POSITIONING: Returns the alignment to how it looked before */
+			background-position: 65% 15%; 
+			background-attachment: fixed; /* Keeps background still while layout scrolls */
+			
+			background-repeat: no-repeat;
+			display: flex;
+			align-items: center; 
+			padding-left: 8%;    
+			padding-top: 80px; /* Buffer room so fixed navbar doesn't block layout */
+		}
+
+		/* Semi-transparent image overlay layer */
+		.hero-section::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-image: url('bb.png');
+			background-size: cover;
+			background-position: center;
+			opacity: 0.3; 
+			z-index: 1;
+			pointer-events: none;
+		}
+
+		/* Left-aligned Text Content Container */
+		.hero-content {
+			position: relative;
+			z-index: 2; 
+			max-width: 650px;
+		}
+
+		.hero-title {
+			font-family: 'Impact', 'Arial Black', sans-serif; 
+			font-size: 70px;
+			font-weight: 900;
+			text-transform: uppercase;
+			line-height: 1.05;
+			margin-bottom: 35px;
+			letter-spacing: 1px;
+		}
+
+		.text1 {
+			color: rgb(112, 255, 0);
+		}
+
+		/* Call-to-action buttons */
+		.button-group {
+			display: flex;
+			gap: 20px;
+		}
+
+		.btn {
+			height: 54px;
+			width: 170px;
+			border-radius: 6px;
+			font-size: 16px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.b1 {
+			background-color: rgb(112, 255, 0);
+			color: #051500;
+			border: 2px solid rgb(112, 255, 0);
+		}
+
+		.b1:hover {
+			background-color: transparent;
+			color: white;
+		}
+
+		.b2 {
+			background-color: transparent;
+			color: white;
+			border: 2px solid white;
+		}
+
+		.b2:hover {
+			background-color: white;
+			color: black;
+		}
+
+		/* About Us Page Section Layout */
+		.about-section {
+			min-height: 100vh;
+			width: 100%;
+			background-color: rgba(5, 15, 0, 0.9); /* Dark backdrop tint so text is readable over background image elements */
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 100px 8%;
+			position: relative;
+			z-index: 10;
+			border-top: 2px solid rgb(112, 255, 0); /* Green glowing divider row */
+			background-image: url('image 14.svg');
+
+		}
+
+		.about-container {
+			max-width: 1000px;
+			text-align: center;
+		}
+
+		.about-section h2 {
+			font-family: 'Impact', 'Arial Black', sans-serif;
+			font-size: 50px;
+			color: white;
+			text-transform: uppercase;
+			margin-bottom: 20px;
+			letter-spacing: 2px;
+		}
+
+		.about-section h2 span {
+			color: rgb(112, 255, 0);
+		}
+
+		.about-text {
+			font-size: 18px;
+			line-height: 1.8;
+			color: #cccccc;
+			margin-bottom: 40px;
+		}
+
+		/* Styling cards inside the About zone */
+		.about-grid {
+			display: flex;
+			gap: 30px;
+			justify-content: center;
+			flex-wrap: wrap;
+			margin-top: 40px;
+		}
+
+		.about-card {
+			background: rgba(255, 255, 255, 0.03);
+			border: 1px solid rgba(112, 255, 0, 0.2);
+			padding: 30px;
+			border-radius: 8px;
+			flex: 1;
+			min-width: 280px;
+			max-width: 350px;
+			transition: all 0.3s ease;
+		}
+
+		.about-card:hover {
+			border-color: rgb(112, 255, 0);
+			background: rgba(112, 255, 0, 0.05);
+			transform: translateY(-5px);
+		}
+
+		.about-card h3 {
+			font-size: 22px;
+			color: rgb(112, 255, 0);
+			margin-bottom: 15px;
+		}
+
+		.about-card p {
+			font-size: 15px;
+			color: #aaaaaa;
+			line-height: 1.6;
+		}
+		/* Buy Section */
+/* Note: Move the <link> tags out of here and paste them into your index.html <head> section! */
+.buy-section {
+  position: relative;
+  text-align: center;
+  font-weight: bold;
+  font-family: "Figtree", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  height: 300px;
+  margin-top: 120px;
+}
+
+.buy-container {
+  font-size: 40px;
+  /* Simple text alignment centers the headers and the button group container */
+  text-align: center; 
+}
+
+.buy-text {
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+/* This targets the new wrapper to sit buttons side-by-side and centered */
+.button-group {
+  display: flex;
+  justify-content: center; /* Centers the buttons horizontally */
+  gap: 15px;               /* Adds clean spacing between the two buttons */
+}
+
+.bn {
+  background-color: green;
+  color: white;
+  height: 45px;
+  width: 130px;            /* Widened slightly so text fits comfortably */
+  border-radius: 5px;
+  border: 2px solid green;
+  font-weight: bold;
+  font-family: "Figtree", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  cursor: pointer;
+  transition: max-height 0.4s, background-color 0.4s, color 0.4s;
+}
+
+.bn:hover {
+  background-color: transparent;
+  color: green;            /* Changes text to green so it stays visible on transparent */
+}
+
+.sm {
+  background-color: black;
+  color: white;
+  font-family: "Figtree", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: bold;       /* Added bold to match the green button */
+  border-radius: 5px;
+  border: 2px solid black;
+  height: 45px;
+  width: 130px;            /* Identical width to keep them uniform */
+  cursor: pointer;
+  transition: background-color 0.4s, border-color 0.4s;
+  border-color: white;
+}
+
+.sm:hover {
+  background-color: green;
+  border-color: green;     /* Updates border to match the new background color */
+}
+
+
+/* Tokenomics */
+ /* Base styles for dark theme look */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            font-family: "Figtree", sans-serif;
+            color: #ffffff;
+        }
+
+        /* 1. Main Tokenomics Section Container */
+        .tokenomics-section {
+            display: flex;
+            justify-content: center; /* Centers the content box horizontally */
+            align-items: center;     /* Centers the content box vertically */
+            min-height: 100vh;       /* Forces section to take full viewport height */
+            width: 100%;
+            background-color: #000000;
+            box-sizing: border-box;
+            
+            /* IMPORTANT: Prevents your fixed navbar from covering the title when scrolling */
+            scroll-margin-top: 80px; 
+        }
+
+        /* 2. Inner Box containing everything */
+        .tokenomics-container {
+            display: flex;
+            flex-direction: column;  /* Stacks heading on top of the chart */
+            align-items: center;     /* Horizontally centers everything inside */
+            text-align: center;
+            max-width: 1200px;       /* Keeps it from spreading too wide on massive screens */
+            width: 90%;              /* Ensures padding/responsiveness on smaller screens */
+            padding: 40px 0;
+        }
+
+        /* 3. Heading Customization */
+        .tokenomics-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #00FF00;          /* Matrix green color accent */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 40px 0;      /* Space underneath heading */
+            position: relative;
+            display: inline-block;
+        }
+
+        /* The green underline underneath TOKENOMICS text */
+        .tokenomics-title::after {
+            content: '';
+            position: absolute;
+            left: 5%;
+            bottom: -8px;
+            width: 90%;
+            height: 4px;
+            background-color: #00FF00;
+        }
+
+        /* 4. Chart Graphic Area */
+        .tokenomics-chart-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;        /* Limits chart size so it doesn't overflow vertically */
+        }
+
+        .tokenomics-chart-wrapper img {
+            width: 100%;
+            height: auto;            /* Keeps image proportions scaling cleanly */
+            display: block;
+        }
+
+ /* Full-screen section container */
+    .roadmap-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Takes full window height */
+        width: 100%;
+        background-color: #000000;
+        box-sizing: border-box;
+        
+        /* Prevents fixed navbar from cutting off the title when scrolling */
+        scroll-margin-top: 80px; 
+    }
+
+    /* Inner box keeping everything centered */
+    .roadmap-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 1200px;
+        width: 90%;
+        padding: 40px 0;
+    }
+
+    /* Heading Styling */
+    .roadmap-title {
+        font-family: "Figtree", sans-serif;
+        font-size: 48px;
+        font-weight: 900;
+        color: #00FF00; /* Matrix green color */
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin: 0 0 40px 0;
+        position: relative;
+        display: inline-block;
+    }
+
+    /* Heading Green Underline */
+    .roadmap-title::after {
+        content: '';
+        position: absolute;
+        left: 5%;
+        bottom: -8px;
+        width: 90%;
+        height: 4px;
+        background-color: #00FF00;
+    }
+
+    /* Image responsive restrictions */
+    .roadmap-image-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 1000px; /* Limits size on massive desktop screens */
+    }
+
+    .roadmap-image-wrapper img {
+        width: 100%;
+        height: auto; /* Maintains clean aspect ratios */
+        display: block;
+    }
+
+         body {
+            margin: 0;
+            padding: 0;
+            background-color: #050d06;
+            font-family: "Figtree", sans-serif;
+            color: #ffffff;
+        }
+
+        /* Full-screen background section wrapper */
+        .partners-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            background-color: #050d06; 
+            box-sizing: border-box;
+            padding: 40px 20px;
+            scroll-margin-top: 80px; /* Navbar scroll cushion */
+        }
+
+        /* The main black card holding both columns side-by-side */
+        .partners-container {
+            display: flex;
+            flex-direction: row;        
+            background-color: #000000;  
+            border: 1px solid #113311;  
+            max-width: 1100px;
+            width: 100%;
+            padding: 60px;
+            box-sizing: border-box;
+            gap: 50px;                  
+        }
+
+        /* ==================== LEFT COLUMN STYLES ==================== */
+        .partners-content-left {
+            flex: 1;                    /* Takes up exactly half the width */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;    
+            align-items: flex-start;    /* Left-aligns everything */
+        }
+
+        .partners-title {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+
+        .highlight-text {
+            color: #00FF00;             /* Matrix green highlight */
+            font-size: 38px;
+            font-weight: 900;
+        }
+
+        .partners-description {
+            color: #cccccc;             
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+
+        .view-more-btn {
+            background-color: #2e8b15;  
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 12px 30px;
+            border: 2px solid #2e8b15;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .view-more-btn:hover {
+            background-color: black;  
+            border-color: #3eb51d;
+        }
+
+        /* ==================== RIGHT COLUMN STYLES ==================== */
+        .partners-logos-right {
+            flex: 1;                    /* Takes up the remaining half width */
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 equal vertical columns */
+            gap: 40px;                  
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container for an individual logo box */
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;        
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo-box span {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==================== PURE CSS LOGO GENERATION ==================== */
+        .css-logo-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 1. Circle Icon Shape */
+        .circle-icon {
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+        }
+        .inner-circle {
+            width: 20px;
+            height: 20px;
+            background-color: #ffffff;
+            border-radius: 50%;
+        }
+
+        /* 2. Diamond Icon Shape */
+        .diamond-icon {
+            border: 4px solid #ffffff;
+            transform: rotate(45deg); 
+            width: 40px;
+            height: 40px;
+        }
+
+        /* 3. Bar Chart Icon Shape */
+        .bars-icon {
+            align-items: flex-end; 
+            gap: 6px;
+        }
+        .bar {
+            width: 10px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+        .bar:nth-child(1) { height: 25px; }
+        .bar:nth-child(2) { height: 45px; }
+        .bar:nth-child(3) { height: 35px; }
+
+        /* 4. Square 'B' Icon Shape */
+        .square-icon {
+            border: 4px solid #ffffff;
+            border-radius: 8px;
+        }
+        .inner-square {
+            color: #000000;
+            background-color: #ffffff;
+            font-weight: 900;
+            font-size: 24px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        /* ==================== MOBILE RESPONSIVENESS ==================== */
+        @media (max-width: 768px) {
+            .partners-container {
+                flex-direction: column; /* Stacks layout vertically on mobile mobile */
+                padding: 30px;
+                gap: 40px;
+            }
+            .partners-content-left {
+                align-items: center;    
+                text-align: center;
+            }
+        }
+
+	</style>
+</head>
+<body>
+
+	<!-- Navigation Bar -->
+	<nav class="nav-bar">
+		<div class="navdiv">
+			<div class="logo"><a href="#"><strong>Crypto</strong>Meme</a></div>
+			<ul>
+				<li><a href="#">Home</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="#buy">Buy</a></li>
+				<li><a href="#tokenomics">Tokenomics</a></li>
+				<li><a href="#roadmap">Roadmap</a></li>
+				<li><a href="#partners">Partners</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- Main Header Hero Area -->
+	<div class="hero-section">
+		<div class="hero-content">
+			<h1 class="hero-title"><span class="text1">Escape</span> <br>the Matrix</h1>
+			<div class="button-group">
+				<button class="btn b1">How to Buy</button>
+				<button class="btn b2">Whitepaper</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- About Us Section Block -->
+	<div id="about" class="about-section">
+		<div class="about-container">
+			<h2>Welcome to <span>CryptoMeme</span></h2>
+			<p class="about-text">
+				At Pepe Matrix, we believe in questioning the reality presented to us. We offer a unique opportunity for individuals to take control of their lives by choosing between the Red Pill and the Blue Pill. We understand that the path to truth and freedom is not easy one, but we are here to guide and support you every step of the way.
+			</p>
+			
+			<div class="about-grid">
+				<div class="about-card">
+					<h3>The Vision</h3>
+					<p>To create a safe, decentralized safe-haven where meme creators and crypto enthusiasts thrive without institutional interference.</p>
+				</div>
+				<div class="about-card">
+					<h3>The Protocol</h3>
+					<p>Built with hyper-deflationary tokenomics that reward long-term believers while cleanly wiping out paper-hand bots automatically.</p>
+				</div>
+				<div class="about-card">
+					<h3>The Community</h3>
+					<p>Governed fully by the users. Your tokens dictate our path forward. No secret boardrooms, no hidden agendas.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Buy Now -->
+	<div id="buy" class="buy-section">
+	<div class="buy-container">
+		<h2>GET YOUR COINS NOW</h2>
+		<p class="buy-text">
+			AND ESCAPE THE MATRIX
+		</p>
+		<button class="bn">Buy Now</button>
+		<button class="sm">Stay in Matrix</button>
+	</div>	
+	</div>
+	<!-- Tokenomics-->
+	 <section id="tokenomics" class="tokenomics-section">
+        <div class="tokenomics-container">
+            
+            <!-- Heading -->
+            <h2 class="tokenomics-title">Tokenomics</h2>
+            
+            <!-- Chart Graphic Image Container -->
+            <div class="tokenomics-chart-wrapper">
+                <!-- Replace 'your-chart-image.png' with your actual image path -->
+                <img src="Tokenomics.svg" alt="Tokenomics Chart Graphic">
+            </div>
+
+        </div>
+    </section>
+    <!-- ROADMAP SECTION -->
+<section id="roadmap" class="roadmap-section">
+    <div class="roadmap-container">
+        
+        <!-- Heading -->
+        <h2 class="roadmap-title">Roadmap</h2>
+        
+        <!-- Image Wrapper -->
+        <div class="roadmap-image-wrapper">
+            <!-- Replace 'your-roadmap-image.png' with your actual file name -->
+            <img src="Road map.svg" alt="CryptoMeme Roadmap Phases">
+        </div>
+
+    </div>
+</section>
+ <section id="partners" class="partners-section">
+        <div class="partners-container">
+            
+            <!-- Left Side Element Content Box -->
+            <div class="partners-content-left">
+                <h2 class="partners-title">
+                    WE WORK WITH THE<br>
+                    <span class="highlight-text">BEST PARTNERS</span>
+                </h2>
+                
+                <p class="partners-description">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam turpis ante, molestie ut iaculis sit amet, mattis nec purus. Aenean in mattis dolor. Nunc luctus sagittis mauris, sit amet scelerisque nunc sollicitudin vitae. Nam faucibus, nisi eu suscipit ultricies, orci velit iaculis risus, non placerat libero urna et orci.
+                </p>
+                
+                <button class="view-more-btn">View More</button>
+            </div>
+
+            <!-- Right Side Element Content Box (Pure CSS Shapes) -->
+            <div class="partners-logos-right">
+                
+                <!-- Logo 1 -->
+                <div class="logo-box">
+                    <div class="css-logo-icon circle-icon">
+                        <div class="inner-circle"></div>
+                    </div>
+                    <span>Company</span>
+                </div>
+                
+                <!-- Logo 2 -->
+                <div class="logo-box">
+                    <div class="css-logo-icon diamond-icon"></div>
+                    <span>Company</span>
+                </div>
+                
+                <!-- Logo 3 -->
+                <div class="logo-box">
+                    <div class="css-logo-icon bars-icon">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    <span>Company</span>
+                </div>
+                
+                <!-- Logo 4 -->
+                <div class="logo-box">
+                    <div class="css-logo-icon square-icon">
+                        <div class="inner-square">B</div>
+                    </div>
+                    <span>Company</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
